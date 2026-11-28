@@ -1,187 +1,400 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Winterplay — Early Access</title>
-<meta name="description" content="Winterplay is coming soon. Leave your email and be first in line for new waitlists and mini games.">
-<meta property="og:title" content="Winterplay — Early Access">
-<meta property="og:description" content="Winterplay is coming soon. Leave your email and be first in line for new waitlists and mini games.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winterplay — Two collections. 5,555 pieces. Both sold out.</title>
+<meta name="description" content="Winterplay is the one-person studio of Archer. NFT collections, tiny games, and web tools, designed and built by hand. Foxora and Muse World both sold out.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <style>
   :root{
-    --bg:#FAF9F6; --ink:#0C0C0C; --body:#3A3A3A; --muted:#6B6B6B; --line:#E8E5DF;
-    --accent:#16A34A; --accent-dark:#15803D;
-    --success:#2E9E7B; --success-soft:#E3F4EE;
-    --err:#B42318; --err-bg:#FEF3F2;
+    --ink:#1E2E3D;
+    --muted:#5B7183;
+    --canvas:#F7FBFF;
+    --alt:#EDF3F8;
+    --card:#FFFFFF;
+    --line:#D8E4EE;
+    --accent:#0B6BCB;
+    --accent-dark:#0958A8;
+    --radius:22px;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--ink); font-size:17px; line-height:1.6;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    min-height:100vh; min-height:100dvh;
-    display:flex; flex-direction:column;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    background:var(--canvas);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:960px;width:100%;margin:0 auto;padding:0 24px}
-  @media (min-width:1024px){.wrap{padding:0 40px}}
+  img{display:block;max-width:100%}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-  /* ---------- wordmark ---------- */
-  header{padding:28px 0 0}
-  .wordmark{display:inline-flex;align-items:center;gap:11px;text-decoration:none;
-    font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--ink)}
-  .wordmark .mark-img{width:40px;height:40px;display:block}
-
-  /* ---------- centered capture ---------- */
-  main{flex:1;display:flex;align-items:center}
-  .capture{max-width:560px;margin:0 auto;padding:64px 0;text-align:center}
-  h1{font-size:clamp(44px,7vw,64px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
-  .sub{color:var(--muted);font-size:18px;margin-top:16px}
-  form{margin-top:36px}
-  .row{display:flex;gap:12px}
-  .row input{
-    flex:1;min-width:0;min-height:56px;padding:13px 18px;font:inherit;font-size:16px;color:var(--ink);
-    background:#fff;border:1.5px solid var(--line);border-radius:999px;
-    transition:border-color .15s ease,box-shadow .15s ease}
-  .row input::placeholder{color:#9A9AAC}
-  .row input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(22,163,74,.12);outline:none}
-  .row input.invalid{border-color:var(--err);background:var(--err-bg)}
-  .row input:disabled{opacity:.6}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:13px 30px;
-    border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:16px;text-decoration:none;
-    background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(22,163,74,.22);
-    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,opacity .18s ease;white-space:nowrap}
-  .btn:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,163,74,.28)}
-  .btn:focus-visible{outline:3px solid rgba(22,163,74,.45);outline-offset:2px}
-  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-  .err-msg{display:none;font-size:14px;color:var(--err);margin-top:12px;font-weight:600}
-  .err-msg.show{display:block}
-  .spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid #BBF7D0;border-top-color:#fff;
-    animation:spin .8s linear infinite;flex:none}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  .success{display:none}
-  .success.show{display:block}
-  .success .ok{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:var(--success-soft);
-    display:flex;align-items:center;justify-content:center}
-  .success .ok svg{width:32px;height:32px}
-  .success h2{font-size:26px;letter-spacing:-.01em;font-weight:800}
-  .success p{color:var(--muted);margin-top:8px}
-  .success .who{display:inline-block;margin-top:16px;background:#fff;border:1px solid var(--line);
-    border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
-
-  @media (max-width:560px){
-    .row{flex-direction:column}
-    .row .btn{width:100%}
-    .capture{padding:48px 0}
+  /* Nav */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(247,251,255,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(216,228,238,.7);
   }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none !important}
-    .spinner{animation:none}
+  .nav-in{display:flex;align-items:center;gap:14px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:19px;letter-spacing:-.01em}
+  .brand img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:26px}
+  .nav-links a{color:var(--ink);font-size:15px}
+  .nav-links a:hover{color:var(--accent)}
+  .btn{
+    display:inline-block;background:var(--accent);color:#fff;font-weight:600;
+    padding:11px 22px;border-radius:980px;font-size:16px;border:1px solid var(--accent);
+    transition:background .15s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--accent-dark);color:#fff}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.ghost:hover{background:rgba(11,107,203,.08);color:var(--accent-dark)}
+  .btn.small{padding:8px 18px;font-size:15px}
+  @media (max-width:720px){ .nav-links a:not(.btn){display:none} }
+
+  /* Hero */
+  header{position:relative;overflow:hidden;padding:158px 0 84px}
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  @media (max-width:860px){ .hero{grid-template-columns:1fr} header{padding-top:126px} }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    color:var(--ink);font-size:14px;font-weight:600;padding:7px 14px;border-radius:980px;margin-bottom:22px;
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:#22A35A}
+  h1{font-size:64px;line-height:1.06;font-weight:700;letter-spacing:-.022em}
+  @media (max-width:860px){ h1{font-size:42px} }
+  .hero p.lede{margin-top:20px;font-size:20px;color:var(--muted);max-width:34em}
+  .hero-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-img{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(30,46,61,.18)}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+
+  /* Proof strip */
+  .proof{background:var(--ink);color:#EAF2F9}
+  .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:44px;padding-bottom:44px}
+  @media (max-width:860px){ .proof .wrap{grid-template-columns:repeat(2,1fr)} }
+  .stat .num{font-size:40px;font-weight:700;letter-spacing:-.02em;color:#fff}
+  .stat .lbl{font-size:15px;color:#A9C2D8;margin-top:2px}
+
+  /* Sections */
+  section{padding:96px 0}
+  section.alt{background:var(--alt)}
+  .kicker{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  h2{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+  @media (max-width:860px){ h2{font-size:32px} section{padding:68px 0} }
+  .sec-sub{margin-top:12px;color:var(--muted);font-size:19px;max-width:38em}
+
+  /* Work */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+  @media (max-width:860px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(30,46,61,.13)}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--alt)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:26px 28px 30px}
+  .card h3{font-size:24px;font-weight:700;letter-spacing:-.015em}
+  .card p{margin-top:8px;color:var(--muted)}
+  .result{
+    display:inline-block;margin-top:16px;background:#EAF4FF;color:var(--accent-dark);
+    font-size:14px;font-weight:700;padding:6px 12px;border-radius:980px;
+  }
+  .card .visit{margin-top:16px;font-weight:600;font-size:16px}
+
+  /* Services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+  @media (max-width:860px){ .svc{grid-template-columns:1fr} }
+  .svc .card{padding:30px 28px}
+  .svc h3{font-size:21px}
+  .svc p{margin-top:8px;color:var(--muted);font-size:16px}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+  @media (max-width:860px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+  .step .n{
+    width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;margin-bottom:14px;
+  }
+  .step h3{font-size:19px}
+  .step p{color:var(--muted);font-size:16px;margin-top:6px}
+
+  /* About */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+  @media (max-width:860px){ .about{grid-template-columns:1fr} }
+  .about .ph{border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(30,46,61,.15)}
+  .about p{color:var(--muted);font-size:19px;margin-top:14px}
+  .about p strong{color:var(--ink)}
+
+  /* Contact */
+  .contact{text-align:center}
+  .contact h2{font-size:44px}
+  @media (max-width:860px){ .contact h2{font-size:34px} }
+  .contact p{margin:14px auto 0;color:var(--muted);font-size:19px;max-width:34em}
+  .contact .hero-cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:15px}
+  .foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot .sp{margin-left:auto}
+  .foot a{color:var(--muted)}
+  .foot a:hover{color:var(--accent)}
+
+  /* Reveal animation */
+  .reveal.prep{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.prep.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .card{transition:none}
   }
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="assets/winterplay-logo.webp" alt="Winterplay logo">Winterplay</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a class="btn small" href="#contact">Start a project</a>
+    </div>
+  </div>
+</nav>
+
 <header>
-  <div class="wrap">
-    <a class="wordmark" href="./" aria-label="Winterplay home"><img class="mark-img" src="assets/logo.svg" alt="Winterplay logo" width="40" height="40">Winterplay</a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div>
+      <span class="pill"><span class="dot"></span>Open for new projects</span>
+      <h1>Two collections.<br>5,555 pieces.<br>Both sold out.</h1>
+      <p class="lede">Winterplay is the one-person studio of Archer. Everything here was designed, built, and launched by one pair of hands, from NFT collections to tiny browser games.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn ghost" href="#contact">Start a project</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="assets/winterplay-logo.webp" alt="Muse, the Winterplay character, wearing headphones and a flower crown"></div>
   </div>
 </header>
 
-<main>
+<div class="proof">
   <div class="wrap">
-    <div class="capture">
-      <h1>Early Access</h1>
-      <p class="sub">Winterplay is coming soon. Leave your email and be first in line for new waitlists and mini games.</p>
+    <div class="stat"><div class="num" data-count="5555">0</div><div class="lbl">NFT pieces designed and launched</div></div>
+    <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Collections sold out</div></div>
+    <div class="stat"><div class="num" data-count="3333">0</div><div class="lbl">Muse World pieces minted in one day</div></div>
+    <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Live products, and counting</div></div>
+  </div>
+</div>
 
-      <form id="early-form" novalidate>
-        <div class="row">
-          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="100" required aria-label="Email address">
-          <button class="btn" type="submit" id="submit-btn">Join</button>
+<section id="work">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Selected work</div>
+      <h2>Shipped, not promised.</h2>
+      <p class="sec-sub">Every project below is live and public. Open them, use them, check the numbers on-chain.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="ph"><img src="assets/work-muse.webp" alt="Muse World NFT artwork"></div>
+        <div class="body">
+          <h3>Muse World</h3>
+          <p>3,333 soft fluffy creatures, each one unique, minted free on Robinhood Chain. Art, allowlists, mint site, and launch, all from this studio.</p>
+          <span class="result">Sold out on mint day · 3,333 of 3,333</span>
+          <div class="visit"><a href="https://opensea.io/collection/museworld" target="_blank" rel="noopener">View on OpenSea →</a></div>
         </div>
-        <p class="err-msg" id="email-err">Enter a valid email address.</p>
-      </form>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><img src="assets/work-foxora.webp" alt="Foxora golden fox NFT artwork"></div>
+        <div class="body">
+          <h3>Foxora</h3>
+          <p>2,222 foxes, the first Winterplay collection. A free mint that built the community everything else stands on.</p>
+          <span class="result">Sold out · 2,222 of 2,222</span>
+          <div class="visit"><a href="https://opensea.io/collection/foxora" target="_blank" rel="noopener">View on OpenSea →</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><img src="assets/work-lofi.webp" alt="Lofi Games artwork"></div>
+        <div class="body">
+          <h3>Lofi Games</h3>
+          <p>Four tiny browser games with one yeti: Dash, Frozen Crossing, Rush, and Climb. Free to play, no downloads, no accounts.</p>
+          <span class="result">Live · Free to play</span>
+          <div class="visit"><a href="/lofigame">Play the games →</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><img src="assets/work-meme.webp" alt="Lofi Meme Studio artwork"></div>
+        <div class="body">
+          <h3>Lofi Meme Studio</h3>
+          <p>A meme maker with on-chain minting on Sui. Pick a character, build the meme, mint it as an NFT.</p>
+          <span class="result">Live on Sui testnet</span>
+          <div class="visit"><a href="/memestudio">Open the studio →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="success" id="success" role="status">
-        <div class="ok" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="32" height="32"><path fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5 9.5 18 20 6.5"/></svg>
-        </div>
-        <h2>You&rsquo;re on the list</h2>
-        <p>We&rsquo;ll email you when Winterplay opens.</p>
-        <span class="who" id="success-email"></span>
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Services</div>
+      <h2>What you can hire Winterplay for.</h2>
+    </div>
+    <div class="svc">
+      <div class="card reveal">
+        <h3>Logo and brand design</h3>
+        <p>Logos, visual identity, and the art direction around them. Clean, simple, and made to survive at any size, from a favicon to a billboard.</p>
+      </div>
+      <div class="card reveal">
+        <h3>NFT collections, art to launch</h3>
+        <p>Character design, trait systems, thousands of unique pieces, allowlists, mint pages, and launch support. The full pipeline behind two sold-out collections.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Websites and web apps</h3>
+        <p>Fast, clean sites and small web tools, designed and coded by the same person, so nothing gets lost between the mockup and the product.</p>
       </div>
     </div>
   </div>
-</main>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Process</div>
+      <h2>Four steps, no surprises.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Listen</h3><p>You explain the goal. I ask questions until the brief is sharp enough to build from.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>Design</h3><p>You see real designs early, not at the end, and approve the direction before anything is built.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Build</h3><p>The product gets built and tested, with progress you can open and check yourself.</p></div>
+      <div class="step reveal"><div class="n">4</div><h3>Launch</h3><p>It goes live, and I stay around after launch for fixes and the next step.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap about">
+    <div class="ph reveal"><img src="assets/about.webp" alt="A Muse character design from the studio"></div>
+    <div class="reveal">
+      <div class="kicker">About</div>
+      <h2>One person, whole products.</h2>
+      <p>Winterplay is run by <strong>Archer</strong>, working from Bangladesh with clients and communities worldwide. He draws the art and writes the code himself, so the thing you approve in design is the thing that ships.</p>
+      <p>The proof is on this page: <strong>two NFT collections, 5,555 pieces, both sold out</strong>, plus games and tools that are live right now. Small studio, finished work.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="kicker">Contact</div>
+    <h2>Have something to build?</h2>
+    <p>Send a message with what you are making and when you need it. You will get a straight answer, usually within a day.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://x.com/0xArcherxyz" target="_blank" rel="noopener">Message on X</a>
+      <a class="btn ghost" href="https://t.me/x0archerxyz" target="_blank" rel="noopener">Message on Telegram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Winterplay</span>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <span class="sp">Built by Archer</span>
+  </div>
+</footer>
 
 <script>
-(function () {
-  "use strict";
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- form endpoint ----------
-     Google Form "Winterplay Early Access" (created 2026-11-21).
-     formId: the published e-ID from the form URL (the /formResponse POST only
-     accepts this ID, not the API form ID). entryEmail: the web entry ID for
-     the Email question, read from the published form's data-params and
-     cross-checked against the Muse waitlist form's known IDs. The page POSTs
-     to https://docs.google.com/forms/d/e/<formId>/formResponse with
-     entry.<id> values. */
-  var FORM_CONFIG = { formId: "1FAIpQLSdE8DQEnoLSAWJ-0oeXfxsnVApMhyfKsVksUoh1nE4oz1eLvg", entryEmail: "710411891" };
-
-  var STORE = "winterplay-early-access";
-  var form = document.getElementById("early-form");
-  var input = document.getElementById("email");
-  var err = document.getElementById("email-err");
-  var submitBtn = document.getElementById("submit-btn");
-  var successBox = document.getElementById("success");
-  var successEmail = document.getElementById("success-email");
-
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function showSuccess(email) {
-    successEmail.textContent = email;
-    form.style.display = "none";
-    successBox.classList.add("show");
+  /* Scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(function(el){ el.classList.add('prep'); io.observe(el); });
   }
 
-  // Keep the success state after a refresh; the live record is the form.
-  try {
-    var saved = localStorage.getItem(STORE);
-    if (saved) showSuccess(saved);
-  } catch (e) { /* storage unavailable, form still works */ }
-
-  input.addEventListener("input", function () {
-    err.classList.remove("show");
-    input.classList.remove("invalid");
-  });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = input.value.trim();
-    if (!EMAIL_RE.test(email)) {
-      err.classList.add("show");
-      input.classList.add("invalid");
-      input.focus();
-      return;
+  /* Animated counters */
+  var nums = document.querySelectorAll('.num[data-count]');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1200;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
     }
-    submitBtn.disabled = true;
-    input.disabled = true;
-    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Joining...';
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { runCount(e.target); io2.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    nums.forEach(function(el){ io2.observe(el); });
+  } else {
+    nums.forEach(runCount);
+  }
 
-    function finish() {
-      try { localStorage.setItem(STORE, email); } catch (err2) { /* storage unavailable */ }
-      showSuccess(email);
+  /* Hero snow: light, hero only, off for reduced motion and small screens */
+  var canvas = document.getElementById('snow');
+  if (canvas && !reduce && window.innerWidth >= 768) {
+    var ctx = canvas.getContext('2d');
+    var flakes = [], W, H, raf, running = true;
+    function size(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      W = canvas.width = r.width; H = canvas.height = r.height;
     }
-
-    var body = new URLSearchParams();
-    body.append("entry." + FORM_CONFIG.entryEmail, email);
-    fetch("https://docs.google.com/forms/d/e/" + FORM_CONFIG.formId + "/formResponse", {
-      method: "POST", mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString()
-    }).then(finish, finish);
-  });
+    function make(){
+      flakes = [];
+      var n = Math.min(60, Math.floor(W / 24));
+      for (var i = 0; i < n; i++) {
+        flakes.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 1 + Math.random() * 2.2, s: 0.3 + Math.random() * 0.7,
+          drift: Math.random() * Math.PI * 2, o: 0.35 + Math.random() * 0.45
+        });
+      }
+    }
+    function draw(){
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      flakes.forEach(function(f){
+        f.y += f.s; f.drift += 0.008; f.x += Math.sin(f.drift) * 0.4;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(167,199,231,' + f.o + ')';
+        ctx.fill();
+      });
+      raf = requestAnimationFrame(draw);
+    }
+    document.addEventListener('visibilitychange', function(){
+      running = !document.hidden;
+      if (running) draw(); else cancelAnimationFrame(raf);
+    });
+    window.addEventListener('resize', function(){ size(); make(); });
+    size(); make(); draw();
+  }
 })();
 </script>
 </body>
