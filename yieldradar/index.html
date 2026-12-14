@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sui Yield Radar · The Sui network skill</title>
 <meta name="description" content="One agent skill for the whole Sui network: yield, staking, lending, swap, wallet, NFT, network, safety. Live data, official links, risk stated plainly. By Archer / Lofi.">
+<link rel="icon" type="image/svg+xml" href="assets/logo-radar-v1.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sui Yield Radar">
+<meta property="og:title" content="Sui Yield Radar · The Sui network skill">
+<meta property="og:description" content="One agent skill for the whole Sui network: yield, staking, lending, swap, wallet, NFT, network, safety. Live data, official links, risk stated plainly. By Archer / Lofi.">
+<meta property="og:url" content="https://winterplay.online/yieldradar/">
+<meta property="og:image" content="https://winterplay.online/yieldradar/assets/og-image-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sui Yield Radar · The Sui network skill">
+<meta name="twitter:description" content="One agent skill for the whole Sui network. Live data, official links, risk stated plainly. By Archer / Lofi.">
+<meta name="twitter:image" content="https://winterplay.online/yieldradar/assets/og-image-v1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +31,11 @@
   --radius:22px; --shadow:0 10px 34px rgba(10,37,64,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+img,svg{max-width:100%}
+.stats>*,.mods>*,.weights>*,.duo>*,.foot-main>*{min-width:0}
+.mark-img{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:0 6px 16px rgba(77,162,255,.4)}
 body{
   font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   background:linear-gradient(180deg,#eaf4ff 0%,var(--bg) 420px);
@@ -24,7 +43,7 @@ body{
 }
 a{color:var(--blue-deep);text-decoration:none}
 a:hover{text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
 
 /* header */
 header{
@@ -32,13 +51,13 @@ header{
   backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
   background:rgba(245,249,253,.78);border-bottom:1px solid var(--line);
 }
-.head-in{display:flex;align-items:center;gap:14px;padding:13px 0}
+.head-in{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:13px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
 .brand:hover{text-decoration:none}
 .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--blue),var(--blue-deep));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(77,162,255,.4)}
 .mark svg{width:21px;height:21px}
 .sui-logo{width:30px;height:30px;border-radius:50%;object-fit:contain}
-header nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14.5px}
+header nav{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14.5px}
 header nav a{color:var(--dim);font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(118,118,128,.10);transition:background .2s,color .2s}
 header nav a:hover{color:var(--blue-deep);background:rgba(77,162,255,.16);text-decoration:none}
 .gh-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff !important;
@@ -174,9 +193,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <header>
   <div class="wrap head-in">
     <a class="brand" href="./">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6" opacity=".7"/><path d="M12 12 L18.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="16.6" cy="9" r="1.4" fill="currentColor"/></svg>
-      </span>
+      <img class="mark-img" src="assets/logo-radar-v1.svg" alt="" aria-hidden="true">
       Sui Yield Radar
       <img class="sui-logo" src="assets/tokens/sui.png" alt="Sui" onerror="this.remove()">
     </a>

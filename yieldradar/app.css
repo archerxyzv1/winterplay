@@ -326,3 +326,33 @@ td .proto{display:inline-flex;align-items:center;gap:7px}
   .foot-note{flex-direction:column;gap:16px}
   .foot-bar-in{flex-direction:column;gap:5px;text-align:center}
 }
+
+/* ---- 14 Dec overflow fix + logo asset ---- */
+html{overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+img,svg{max-width:100%}
+.mark-img{width:32px;height:32px;border-radius:9px;flex:none;box-shadow:0 2px 8px rgba(11,92,173,.35)}
+.top-inner{flex-wrap:wrap}
+.brand{min-width:0}
+.cards>*,.method-grid>*,.foot-main>*,.hero .nums>*{min-width:0}
+.chips{grid-template-columns:repeat(auto-fill,minmax(min(196px,100%),1fr))}
+.chip{min-width:0}
+@media(max-width:520px){.chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){
+  .head-nav .nav-pill:not(.gh){display:none}
+  .wordmark{white-space:nowrap}
+}
+@media(max-width:900px){
+  thead th.sust,tbody td.sust,thead th:nth-child(7),tbody td:nth-child(7){display:none}
+  table{table-layout:fixed}
+  th.rank{width:36px}
+  thead th:nth-child(3){width:118px}
+  thead th:nth-child(4){width:104px}
+  thead th:nth-child(5){width:78px}
+  thead th:nth-child(8){width:58px}
+  td .proto,.asset-cell{overflow-wrap:anywhere}
+}
+@media(max-width:720px){
+  thead th:nth-child(4),tbody td:nth-child(4){display:none}
+  thead th:nth-child(3){width:104px}
+}
