@@ -179,3 +179,114 @@ footer{margin-top:64px;padding:24px 0 8px;border-top:1px solid var(--hairline);
 .hero .aicon{background:rgba(255,255,255,.25)}
 .brand .sui-logo{width:26px;height:26px;border-radius:50%;object-fit:cover}
 footer .sui-logo{width:16px;height:16px;border-radius:50%;vertical-align:-3px}
+
+/* ---- 14 Dec polish: Inter, pill nav, real logos, mobile chips/table ---- */
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:450}
+h1,h2,h3,.wordmark{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--sui-deep);text-decoration:none}
+a:hover{text-decoration:none}
+.top-inner{gap:12px}
+.brand{flex:none}
+.brand .sui-logo{width:30px;height:30px;border-radius:50%;object-fit:contain}
+.head-nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--dim);background:rgba(118,118,128,.10);
+  transition:background .2s,color .2s,transform .15s}
+.nav-pill:hover{background:rgba(77,162,255,.16);color:var(--sui-deep);transform:translateY(-1px)}
+.nav-pill.gh{background:#0a2540;color:#fff;box-shadow:0 6px 16px rgba(10,37,64,.25)}
+.nav-pill.gh:hover{background:#123a63;color:#fff}
+.nav-pill svg{width:16px;height:16px;fill:currentColor}
+.meta{margin-left:auto}
+.head-nav{margin-left:0}
+@media(max-width:860px){.meta{display:none}.head-nav{margin-left:auto}}
+@media(max-width:480px){
+  .wordmark{font-size:15.5px}
+  .brand .sui-logo{display:none}
+  .nav-pill{padding:7px 12px;font-size:13.5px}
+  .top-inner{padding:10px 16px}
+  main{padding:0 16px 24px}
+}
+/* hero */
+.hero-head{display:flex;align-items:center;gap:16px;margin-top:18px}
+.hero-tile{flex:none;width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(4,40,80,.35)}
+.hero-tile.light{box-shadow:0 6px 18px rgba(11,92,173,.18);border:1px solid var(--hairline)}
+.picon.heroicon{width:48px;height:48px;border-radius:50%;object-fit:cover;margin:0}
+.hero-title h2{margin:0;font-size:clamp(28px,4.4vw,40px)}
+.hero-asset{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:16px;font-weight:600;color:#fff}
+.aicon{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;background:#fff;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.aicon.big{width:26px;height:26px}
+.aicon.fallback{display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;
+  background:linear-gradient(145deg,var(--sui),var(--sui-deep));box-shadow:none}
+.pair{display:inline-flex;vertical-align:-6px}
+.pair .aicon{margin-right:-8px}
+.pair .aicon:last-child{margin-right:2px}
+.picon{width:22px;height:22px}
+.card h3{display:flex;align-items:center;gap:8px}
+.card-proto{display:flex;align-items:center;gap:7px}
+.rank-no{position:absolute;bottom:14px;right:18px;font-size:12px;font-weight:700;color:var(--faint)}
+/* chips: tidy two line cards */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+.chip{display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;cursor:pointer;
+  background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:13px 15px;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);transition:border-color .2s,transform .15s,box-shadow .2s}
+.chip:hover{border-color:rgba(77,162,255,.65);transform:translateY(-2px);box-shadow:var(--shadow)}
+.chip-top{display:flex;align-items:center;gap:8px;font-size:15px}
+.chip-top b{color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.chip-score{margin-left:auto;flex:none;min-width:38px;text-align:center;padding:3px 8px;border-radius:999px;
+  background:rgba(77,162,255,.15);color:var(--sui-deep);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip-sub{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.chips{grid-template-columns:1fr 1fr}.chip{padding:11px 12px}.chip-top{font-size:14px}}
+/* table */
+.asset-cell{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+td .proto{display:inline-flex;align-items:center;gap:7px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:720px){
+  thead th:nth-child(4),tbody td:nth-child(4),
+  thead th.sust,tbody td.sust{display:none}
+  thead th{padding:13px 10px 10px;font-size:11px}
+  tbody td{padding:12px 10px;font-size:14px}
+  td.rank,th.rank{width:30px}
+  .hero{padding:26px 20px}
+  .hero-tile{width:54px;height:54px;border-radius:15px}
+  .picon.heroicon{width:40px;height:40px}
+  section{margin-top:42px}
+  .intro{margin-top:40px}
+  .lede{font-size:16.5px}
+  .drawer{padding:28px 22px}
+}
+/* drawer */
+.drawer-head{display:flex;align-items:center;gap:14px;padding-right:36px}
+.drawer-head h2{padding-right:0}
+.drawer-sub{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:14px;color:var(--dim);font-weight:600}
+.drawer-cta{margin-top:22px}
+.site-btn{display:inline-flex;align-items:center;gap:8px;background:#0a2540;color:#fff !important;
+  padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;
+  box-shadow:0 8px 20px rgba(10,37,64,.28);transition:transform .15s,background .2s}
+.site-btn:hover{background:#123a63;transform:translateY(-1px);text-decoration:none}
+.site-btn svg{width:15px;height:15px}
+/* footer */
+footer .sui-logo{width:20px;height:20px;object-fit:contain;vertical-align:-5px}
+.foot-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:520px){
+  .intro h1{font-size:37px}
+  .brand .sui-logo{display:block;width:24px;height:24px}
+  .brand{gap:7px}
+  .mark{width:29px;height:29px}
+}
+@media(max-width:720px){
+  thead th:nth-child(7),tbody td:nth-child(7){display:none}
+  tbody td{font-size:13.5px}
+  td .proto{gap:6px}
+}
+@media(max-width:720px){
+  table{table-layout:fixed}
+  th.rank{width:28px}
+  thead th:nth-child(2){width:auto}
+  thead th:nth-child(3){width:104px}
+  thead th:nth-child(5){width:66px}
+  thead th:nth-child(8){width:48px}
+  td .proto{overflow-wrap:anywhere}
+}
+@media(max-width:720px){td .proto{overflow-wrap:normal;word-break:normal}}

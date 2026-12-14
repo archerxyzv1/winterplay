@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Sui Yield Radar · Risk adjusted yield on Sui</title>
+<meta name="description" content="Sui DeFi yield ranked by risk adjusted score, not raw APY. By Archer / Lofi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6" opacity=".7"/><path d="M12 12 L18.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="16.6" cy="9" r="1.4" fill="currentColor"/></svg>
+      </div>
+      <span class="wordmark">Sui Yield Radar</span>
+      <img class="sui-logo" src="assets/tokens/sui.png" alt="Sui" onerror="this.remove()">
+    </div>
+    <div class="meta" id="meta"></div>
+    <nav class="head-nav">
+      <a class="nav-pill" href="./">Home</a>
+      <a class="nav-pill gh" href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">Sui DeFi · Yield, ranked honestly</p>
+    <h1>Risk adjusted yield<br>on Sui. <span class="dim">Not raw APY.</span></h1>
+    <p class="lede">Every pool scored 0 to 100 on sustainable APY, depth, reward independence,
+      impermanent loss exposure, stability and maturity, so a 500% farm never wins on size alone.
+      <span class="by">By Archer / Lofi.</span></p>
+  </section>
+
+  <section id="hero" class="hero"></section>
+
+  <section>
+    <div class="sec-head"><h2>Top 5 by Yield Score</h2></div>
+    <div id="top5" class="cards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Best venue per asset</h2>
+      <p class="hint">Single-asset pools only, $250k+ TVL, highest Yield Score per asset.</p>
+    </div>
+    <div id="byAsset" class="chips"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>The board</h2></div>
+    <div class="controls">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search protocol or asset">
+      </div>
+      <div class="seg" role="group" aria-label="Asset class">
+        <button type="button" data-cls="" class="on">All</button>
+        <button type="button" data-cls="stablecoin">Stablecoins</button>
+        <button type="button" data-cls="volatile">Volatile</button>
+      </div>
+      <select id="cls" hidden aria-hidden="true" tabindex="-1">
+        <option value="">All assets</option>
+        <option value="stablecoin">Stablecoins</option>
+        <option value="volatile">Volatile</option>
+      </select>
+      <select id="sort" aria-label="Sort board">
+        <option value="score">Yield Score</option>
+        <option value="apy">Headline APY</option>
+        <option value="sustainableApy">Sustainable APY</option>
+        <option value="tvlUsd">TVL</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th class="rank">#</th><th>Protocol</th><th>Asset</th><th>Class</th>
+          <th class="num">APY</th><th class="num sust">Sustainable</th>
+          <th class="num">TVL</th><th class="num">Score</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method">
+    <div class="sec-head"><h2>Method <span class="dim">(Sui Yield 1)</span></h2></div>
+    <p class="method-lede">Every pool is scored 0 to 100 by the same open scoring function; no protocol is special-cased.</p>
+    <div class="method-grid">
+      <div><b>25</b><h3>Sustainable APY</h3><p>Base APY + half the reward APY, log-scaled, capped at 25% so a 500% farm cannot win on size.</p></div>
+      <div><b>20</b><h3>TVL depth</h3><p>Log scale, $100k scores 0, $30M earns full marks.</p></div>
+      <div><b>20</b><h3>Reward independence</h3><p>Share of APY paid by real fees and interest, not emissions.</p></div>
+      <div><b>15</b><h3>IL / exposure</h3><p>Single-asset pools with no impermanent loss earn full marks.</p></div>
+      <div><b>10</b><h3>APY stability</h3><p>30-day APY drift from DefiLlama; unreported drift earns half.</p></div>
+      <div><b>10</b><h3>Maturity</h3><p>Protocol age on DefiLlama plus recorded audits.</p></div>
+    </div>
+    <p class="gate">The hero pick is gated: stablecoin, single-asset, no IL risk, TVL ≥ $1M, headline APY ≤ 30%.
+       Data: DefiLlama yields + protocols APIs, top 60 Sui pools by TVL at snapshot time.</p>
+    <p class="disclaimer">Research, not financial advice. APY changes constantly; a contract bug, depeg or
+       bridge failure can lose the whole deposit. Verify on the protocol's official site before depositing.</p>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a class="nav-pill" href="./">Home</a>
+      <a class="nav-pill gh" href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub repository</a>
+    </div>
+    <img class="sui-logo" src="assets/tokens/sui.png" alt="Sui"> Sui Yield Radar · By Archer / Lofi · Data from DefiLlama
+  </footer>
+</main>
+
+<div id="drawer" class="drawer" hidden>
+  <button id="close" aria-label="Close">×</button>
+  <div id="drawerBody"></div>
+</div>
+<div id="scrim" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sui Yield Radar · The Sui network skill</title>
 <meta name="description" content="One agent skill for the whole Sui network: yield, staking, lending, swap, wallet, NFT, network, safety. Live data, official links, risk stated plainly. By Archer / Lofi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0b1b2b; --dim:#5b6b7a; --faint:#8a99a8;
@@ -15,12 +18,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   background:linear-gradient(180deg,#eaf4ff 0%,var(--bg) 420px);
   color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
 }
 a{color:var(--blue-deep);text-decoration:none}
-a:hover{text-decoration:underline}
+a:hover{text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
 /* header */
@@ -34,21 +37,21 @@ header{
 .brand:hover{text-decoration:none}
 .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--blue),var(--blue-deep));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(77,162,255,.4)}
 .mark svg{width:21px;height:21px}
-.sui-logo{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.sui-logo{width:30px;height:30px;border-radius:50%;object-fit:contain}
 nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14.5px}
-nav a{color:var(--dim);font-weight:500}
-nav a:hover{color:var(--ink);text-decoration:none}
+nav a{color:var(--dim);font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(118,118,128,.10);transition:background .2s,color .2s}
+nav a:hover{color:var(--blue-deep);background:rgba(77,162,255,.16);text-decoration:none}
 .gh-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff !important;
   padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s ease,box-shadow .15s ease}
 .gh-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(10,37,64,.28);text-decoration:none}
 .gh-btn svg{width:17px;height:17px;fill:currentColor}
-@media(max-width:640px){nav a.hide-s{display:none}}
+@media(max-width:640px){nav a.hide-s{display:none}.sui-logo{display:none}.brand{font-size:15.5px}.wrap{padding:0 16px}.hero{padding:52px 0 24px}}
 
 /* hero */
 .hero{text-align:center;padding:76px 0 30px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
   border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--blue-deep);box-shadow:var(--shadow)}
-.eyebrow img{width:16px;height:16px;border-radius:50%}
+.eyebrow img{width:20px;height:20px;border-radius:50%;object-fit:contain}
 h1{font-size:clamp(40px,6.4vw,68px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:24px 0 18px}
 h1 .grad{background:linear-gradient(92deg,var(--blue),var(--blue-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{max-width:680px;margin:0 auto;font-size:clamp(16.5px,2.2vw,19px);color:var(--dim)}
@@ -128,10 +131,11 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
 .foot-in{padding:40px 0 46px;text-align:center}
 .foot-in .brand{justify-content:center}
 .foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:20px 0 14px;font-size:14.5px;font-weight:500}
-.foot-links a{color:var(--dim)}
+.foot-links a{color:var(--dim);padding:8px 15px;border-radius:999px;background:rgba(118,118,128,.10);transition:background .2s,color .2s}
+.foot-links a:hover{color:var(--blue-deep);background:rgba(77,162,255,.16)}
 .disclaimer{max-width:680px;margin:0 auto;font-size:13.5px;color:var(--faint)}
 .copy{margin-top:18px;font-size:13.5px;color:var(--faint);display:flex;align-items:center;justify-content:center;gap:8px}
-.copy img{width:16px;height:16px;border-radius:50%}
+.copy img{width:20px;height:20px;border-radius:50%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -143,12 +147,12 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6" opacity=".7"/><path d="M12 12 L18.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="16.6" cy="9" r="1.4" fill="currentColor"/></svg>
       </span>
       Sui Yield Radar
-      <img class="sui-logo" src="https://icons.llamao.fi/icons/chains/rsz_sui.jpg" alt="Sui" onerror="this.remove()">
+      <img class="sui-logo" src="assets/tokens/sui.png" alt="Sui" onerror="this.remove()">
     </a>
     <nav>
       <a class="hide-s" href="#modules">Modules</a>
       <a class="hide-s" href="#method">Method</a>
-      <a class="hide-s" href="board.html">Live board</a>
+      <a class="hide-s" href="board/">Live board</a>
       <a class="gh-btn" href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         GitHub
@@ -161,7 +165,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
 
   <div class="hero">
     <span class="eyebrow">
-      <img src="https://icons.llamao.fi/icons/chains/rsz_sui.jpg" alt="" onerror="this.remove()">
+      <img src="assets/tokens/sui.png" alt="" onerror="this.remove()">
       One skill for the whole Sui network
     </span>
     <h1>Ask anything Sui.<br><span class="grad">Get the honest number.</span></h1>
@@ -173,13 +177,13 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         Get the skill on GitHub
       </a>
-      <a class="btn btn-ghost" href="board.html">See the live yield board</a>
+      <a class="btn btn-ghost" href="board/">See the live yield board</a>
     </div>
     <p class="by">By Archer / Lofi · Open source, MIT</p>
 
     <div class="stats">
       <div class="stat"><b>202</b><span>Sui yield pools scanned live</span></div>
-      <div class="stat"><b>86.1</b><span class="proto"><img src="https://icons.llamao.fi/icons/protocols/ember" alt="" onerror="this.remove()">Hero pick score, Ember Earn USDC at 8.77% APY</span></div>
+      <div class="stat"><b>86.1</b><span class="proto"><img src="assets/protocols/ember.png" alt="" onerror="this.remove()">Hero pick score, Ember Earn USDC at 8.77% APY</span></div>
       <div class="stat"><b>1.33%</b><span>Native staking gross APY estimate</span></div>
       <div class="stat"><b>Epoch 1341</b><span>122 active validators, gas 100 MIST</span></div>
     </div>
@@ -250,17 +254,17 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
       <p>Live pools and rates across the Sui DeFi map. Gambling products are excluded everywhere, even when data feeds list them.</p>
     </div>
     <div class="protos">
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/ember" alt="" onerror="this.remove()">Ember</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/navi-lending" alt="" onerror="this.remove()">NAVI</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/scallop-lend" alt="" onerror="this.remove()">Scallop</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/cetus-clmm" alt="" onerror="this.remove()">Cetus</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/bluefin-spot" alt="" onerror="this.remove()">Bluefin</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/turbos" alt="" onerror="this.remove()">Turbos</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/current" alt="" onerror="this.remove()">Current</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/fluid-lending" alt="" onerror="this.remove()">Fluid</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/kai-finance" alt="" onerror="this.remove()">Kai Finance</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/ondo-yield-assets" alt="" onerror="this.remove()">Ondo</span>
-      <span class="proto-chip"><img src="https://icons.llamao.fi/icons/protocols/r25" alt="" onerror="this.remove()">R25</span>
+      <span class="proto-chip"><img src="assets/protocols/ember.png" alt="" onerror="this.remove()">Ember</span>
+      <span class="proto-chip"><img src="assets/protocols/navi-lending.png" alt="" onerror="this.remove()">NAVI</span>
+      <span class="proto-chip"><img src="assets/protocols/scallop-lend.png" alt="" onerror="this.remove()">Scallop</span>
+      <span class="proto-chip"><img src="assets/protocols/cetus-clmm.png" alt="" onerror="this.remove()">Cetus</span>
+      <span class="proto-chip"><img src="assets/protocols/bluefin-spot.png" alt="" onerror="this.remove()">Bluefin</span>
+      <span class="proto-chip"><img src="assets/protocols/turbos.png" alt="" onerror="this.remove()">Turbos</span>
+      <span class="proto-chip"><img src="assets/protocols/current.png" alt="" onerror="this.remove()">Current</span>
+      <span class="proto-chip"><img src="assets/protocols/fluid-lending.png" alt="" onerror="this.remove()">Fluid</span>
+      <span class="proto-chip"><img src="assets/protocols/kai-finance.png" alt="" onerror="this.remove()">Kai Finance</span>
+      <span class="proto-chip"><img src="assets/protocols/ondo-yield-assets.png" alt="" onerror="this.remove()">Ondo</span>
+      <span class="proto-chip"><img src="assets/protocols/r25.png" alt="" onerror="this.remove()">R25</span>
     </div>
   </section>
 
@@ -321,9 +325,9 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
     <div class="cta" style="margin-top:0">
       <a class="btn btn-primary" href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        github.com/archerxyzv1/sui-yield-radar-skill
+        Get the skill on GitHub
       </a>
-      <a class="btn btn-ghost" href="board.html">Live yield board</a>
+      <a class="btn btn-ghost" href="board/">Live yield board</a>
     </div>
   </section>
 
@@ -339,7 +343,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
     </a>
     <div class="foot-links">
       <a href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener">GitHub repository</a>
-      <a href="board.html">Live yield board</a>
+      <a href="board/">Live yield board</a>
       <a href="#modules">Modules</a>
       <a href="#method">Method</a>
     </div>
@@ -347,7 +351,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
       and a contract bug, depeg or bridge failure can lose the whole deposit.
       Always verify on the protocol's official site before depositing.</p>
     <p class="copy">
-      <img src="https://icons.llamao.fi/icons/chains/rsz_sui.jpg" alt="" onerror="this.remove()">
+      <img src="assets/tokens/sui.png" alt="" onerror="this.remove()">
       Sui Yield Radar · By Archer / Lofi · Data from DefiLlama and Sui GraphQL
     </p>
   </div>
