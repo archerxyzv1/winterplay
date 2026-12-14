@@ -38,14 +38,14 @@ header{
 .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--blue),var(--blue-deep));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(77,162,255,.4)}
 .mark svg{width:21px;height:21px}
 .sui-logo{width:30px;height:30px;border-radius:50%;object-fit:contain}
-nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14.5px}
-nav a{color:var(--dim);font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(118,118,128,.10);transition:background .2s,color .2s}
-nav a:hover{color:var(--blue-deep);background:rgba(77,162,255,.16);text-decoration:none}
+header nav{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14.5px}
+header nav a{color:var(--dim);font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(118,118,128,.10);transition:background .2s,color .2s}
+header nav a:hover{color:var(--blue-deep);background:rgba(77,162,255,.16);text-decoration:none}
 .gh-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff !important;
   padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s ease,box-shadow .15s ease}
 .gh-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(10,37,64,.28);text-decoration:none}
 .gh-btn svg{width:17px;height:17px;fill:currentColor}
-@media(max-width:640px){nav a.hide-s{display:none}.sui-logo{display:none}.brand{font-size:15.5px}.wrap{padding:0 16px}.hero{padding:52px 0 24px}}
+@media(max-width:640px){header nav a.hide-s{display:none}.sui-logo{display:none}.brand{font-size:15.5px}.wrap{padding:0 16px}.hero{padding:52px 0 24px}}
 
 /* hero */
 .hero{text-align:center;padding:76px 0 30px}
@@ -127,15 +127,46 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   background:#eef5fd;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--navy)}
 
 /* footer */
-footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
-.foot-in{padding:40px 0 46px;text-align:center}
-.foot-in .brand{justify-content:center}
-.foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:20px 0 14px;font-size:14.5px;font-weight:500}
-.foot-links a{color:var(--dim);padding:8px 15px;border-radius:999px;background:rgba(118,118,128,.10);transition:background .2s,color .2s}
-.foot-links a:hover{color:var(--blue-deep);background:rgba(77,162,255,.16)}
-.disclaimer{max-width:680px;margin:0 auto;font-size:13.5px;color:var(--faint)}
-.copy{margin-top:18px;font-size:13.5px;color:var(--faint);display:flex;align-items:center;justify-content:center;gap:8px}
-.copy img{width:20px;height:20px;border-radius:50%;object-fit:contain}
+.site-footer{margin-top:80px;background:linear-gradient(180deg,#0d2f52 0%,#0a2540 100%);color:#dbeaff;text-align:left}
+.foot-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.foot-main{display:grid;grid-template-columns:minmax(280px,1.4fr) repeat(3,minmax(140px,.65fr));gap:44px;padding:56px 0 42px}
+.foot-lockup{display:flex;align-items:center;gap:14px}
+.foot-face{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
+  box-shadow:0 0 0 2px rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.35)}
+.foot-name{font-size:19px;font-weight:800;letter-spacing:-.015em;color:#fff;line-height:1.2}
+.foot-by{font-size:13.5px;font-weight:500;color:#9fc3ea;margin-top:2px}
+.foot-tag{margin-top:18px;max-width:370px;font-size:15px;line-height:1.6;color:#b9d2ee}
+.foot-social{display:flex;gap:10px;margin-top:22px}
+.foot-social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff;
+  transition:background .2s,transform .15s,border-color .2s}
+.foot-social a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.foot-social svg{width:16px;height:16px;fill:currentColor}
+.foot-col h4{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7fb2e8;margin-bottom:16px}
+.foot-col ul{list-style:none;padding:0;margin:0}
+.foot-col li{margin-top:11px}
+.foot-col a{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:#dbeaff;transition:color .15s}
+.foot-col a:hover{color:#fff}
+.foot-col a svg{width:15px;height:15px;fill:currentColor;flex:none}
+.foot-note{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;
+  border-top:1px solid rgba(255,255,255,.12);padding:24px 0 28px}
+.foot-disclaimer{max-width:700px;font-size:13px;line-height:1.65;color:#93b4d6}
+.foot-data{display:flex;align-items:center;gap:9px;flex:none;font-size:13.5px;font-weight:600;color:#cfe5ff;padding-top:2px}
+.foot-data img{width:22px;height:22px;border-radius:50%;object-fit:contain;background:#fff}
+.foot-bar{background:#071a30}
+.foot-bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:15px;padding-bottom:15px;font-size:13px;color:#7e9dbd}
+.foot-bar-in b{color:#cfe5ff;font-weight:600}
+@media(max-width:900px){
+  .foot-main{grid-template-columns:1fr 1fr;gap:36px}
+  .foot-brand{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .foot-wrap{padding:0 20px}
+  .foot-main{padding:44px 0 34px;gap:32px 24px}
+  .foot-note{flex-direction:column;gap:16px}
+  .foot-bar-in{flex-direction:column;gap:5px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -333,27 +364,69 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:#fff}
 
 </main>
 
-<footer>
-  <div class="wrap foot-in">
-    <a class="brand" href="./">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6" opacity=".7"/><path d="M12 12 L18.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="16.6" cy="9" r="1.4" fill="currentColor"/></svg>
-      </span>
-      Sui Yield Radar
-    </a>
-    <div class="foot-links">
-      <a href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener">GitHub repository</a>
-      <a href="board/">Live yield board</a>
-      <a href="#modules">Modules</a>
-      <a href="#method">Method</a>
+<footer class="site-footer">
+  <div class="foot-wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <div class="foot-lockup">
+          <img class="foot-face" src="assets/lofi-face-v1.webp" alt="Lofi the Yeti" onerror="this.remove()">
+          <div>
+            <p class="foot-name">Sui Yield Radar</p>
+            <p class="foot-by">Built by Archer · Made for Lofi</p>
+          </div>
+        </div>
+        <p class="foot-tag">One agent skill for the whole Sui network. Live data first,
+          official links only, and the risk stated plainly in every answer.</p>
+        <div class="foot-social">
+          <a href="https://x.com/0xArcherxyz" target="_blank" rel="noopener" aria-label="Archer on X" title="Archer on X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>
+          </a>
+          <a href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener" aria-label="Sui Yield Radar on GitHub" title="GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="foot-col" aria-label="Product">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="board/">Live yield board</a></li>
+          <li><a href="./#modules">Modules</a></li>
+          <li><a href="./#method">Method</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Community">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://winterplay.online/lofigame/">Lofi Games</a></li>
+          <li><a href="https://x.com/lofitheyeti" target="_blank" rel="noopener">Lofi on X</a></li>
+          <li><a href="https://x.com/0xArcherxyz" target="_blank" rel="noopener">Archer on X</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://github.com/archerxyzv1/sui-yield-radar-skill" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub repository</a></li>
+          <li><a href="https://defillama.com" target="_blank" rel="noopener">DefiLlama</a></li>
+          <li><a href="https://sui.io" target="_blank" rel="noopener">Sui</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="disclaimer">Research, not financial advice. APY, prices and floors move constantly,
-      and a contract bug, depeg or bridge failure can lose the whole deposit.
-      Always verify on the protocol's official site before depositing.</p>
-    <p class="copy">
-      <img src="assets/tokens/sui.png" alt="" onerror="this.remove()">
-      Sui Yield Radar · By Archer / Lofi · Data from DefiLlama and Sui GraphQL
-    </p>
+    <div class="foot-note">
+      <p class="foot-disclaimer">Research, not financial advice. APY, prices and floors move constantly,
+        and a contract bug, depeg or bridge failure can lose the whole deposit.
+        Always verify on the protocol's official site before depositing.</p>
+      <p class="foot-data">
+        <img src="assets/tokens/sui.png" alt="" onerror="this.remove()">
+        Data from DefiLlama and Sui GraphQL
+      </p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="foot-wrap foot-bar-in">
+      <span>© 2026 <b>Sui Yield Radar</b> · By Archer / Lofi</span>
+      <span>Open source · MIT</span>
+    </div>
   </div>
 </footer>
 
